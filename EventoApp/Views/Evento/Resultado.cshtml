@@ -1,0 +1,54 @@
+@model EventoApp.Models.EventoViewModel
+
+@{
+    ViewData["Title"] = "Resultado do Cadastro";
+}
+
+<h2>Resultado do Cadastro</h2>
+<hr />
+
+<div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">@ViewData["Mensagem"]</h4>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Dados do Evento</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Nome)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Nome)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NumeroParticipantes)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NumeroParticipantes)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Data)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Data.ToString("dd/MM/yyyy")
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Ativo)
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Ativo ? "Sim" : "Não")
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Create" class="btn btn-primary">Cadastrar Novo Evento</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Voltar para Home</a>
+</div>
